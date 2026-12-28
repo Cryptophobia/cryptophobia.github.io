@@ -152,12 +152,48 @@ header #logo img {
 	border: none;
 }
 #follow-icons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .25em;
 	font-size: 0.7em;
 	margin-top: -0.7em;
 	margin-bottom: 1.5em;
 }
 #follow-icons a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	color: #ccc;
+}
+#follow-icons .follow-x {
+	width: 1.7em;
+	height: 1.7em;
+	border-radius: .22em;
+	background: currentColor;
+}
+#follow-icons .follow-x img {
+	display: block;
+	object-fit: contain;
+}
+@supports (mask-composite: exclude) {
+	#follow-icons .follow-x {
+		position: relative;
+		background: transparent;
+	}
+	#follow-icons .follow-x::before {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background: currentColor;
+		mask: linear-gradient(#fff, #fff), url('../images/x-logo.svg') center / 12px 12px no-repeat;
+		mask-composite: exclude;
+		pointer-events: none;
+		content: '';
+	}
+	#follow-icons .follow-x img {
+		visibility: hidden;
+	}
 }
 #follow-icons span {
 	vertical-align:top;
@@ -250,6 +286,9 @@ footer a:hover {
 		width:auto;
 		text-align:center;
 		padding-bottom:1em;
+	}
+	#follow-icons {
+		justify-content: center;
 	}
 	#content {
 		margin-left: 0;
