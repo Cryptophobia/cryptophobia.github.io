@@ -200,7 +200,7 @@ footer, footer a, .post-stamp { color: var(--muted-ink); }
 .post-share-status:not(:empty) { margin-top: .4rem; }
 .post-share-manual { display: block; margin-top: .5rem; font-size: .9rem; }
 
-.post-share-manual input {
+.post-share-manual input, .post-share-manual textarea {
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -209,6 +209,8 @@ footer, footer a, .post-stamp { color: var(--muted-ink); }
     background: var(--paper);
     color: var(--ink);
 }
+
+.post-share-manual textarea { font: inherit; resize: vertical; }
 
 @media (max-width: 800px) {
     #header {
