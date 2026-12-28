@@ -4,6 +4,7 @@
 
     const {title, url} = widget.dataset;
     const copy = widget.querySelector('[data-copy-link]');
+    const destinations = widget.querySelector('.post-share-destinations');
     const deviceShare = widget.querySelector('[data-device-share]');
     const status = widget.querySelector('.post-share-status');
     const manual = widget.querySelector('.post-share-manual');
@@ -15,21 +16,29 @@
         manualInput.select();
     }
 
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
+    async function copyLink(platform) {
         status.textContent = '';
         try {
-            if (!navigator.clipboard) {
-                showManualCopy();
-                return;
-            }
             await navigator.clipboard.writeText(url);
             manual.hidden = true;
-            status.textContent = 'Link copied.';
+            status.textContent = platform ? `Link copied. Paste it into ${platform}.` : 'Link copied.';
         } catch {
+            if (platform) status.textContent = `Copy this link and paste it into ${platform}.`;
             showManualCopy();
         }
-    });
+    }
+
+    copy.hidden = false;
+    copy.addEventListener('click', () => copyLink());
+
+    for (const button of destinations.querySelectorAll('[data-copy-platform]')) {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            destinations.open = false;
+            destinations.querySelector('summary').focus();
+            copyLink(button.dataset.copyPlatform);
+        });
+    }
 
     if (typeof navigator.share === 'function') {
         const deviceStatus = widget.querySelector('.post-share-device-status');

@@ -9,7 +9,7 @@
 			<link href="https://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
 			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/styles/default.min.css">
 			<link rel="stylesheet" type="text/css" href="../assets/styles/crisp.css?v=a65256c6c9">
-			<link rel="stylesheet" href="../assets/styles/wonderland.css?v=7a0bdfff42">
+			<link rel="stylesheet" href="../assets/styles/wonderland.css?v=5e2a7d7a42">
 	    <meta name="HandheldFriendly" content="True" />
 	    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 			<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -92,9 +92,9 @@
     }
 </style>
 <!-- KaTeX files -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/katex.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/katex.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.1/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<link rel="stylesheet" href="../assets/katex/0.10.1/katex.min.css" crossorigin="anonymous">
+<script defer src="../assets/katex/0.10.1/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="../assets/katex/0.10.1/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
 	</head>
 	<body class="post-template tag-ai tag-math tag-logic">
 		<header id="header" style="background-image: url('../content/images/2020/07/treeonwhite-3.png')">
@@ -131,18 +131,21 @@
 	<div class="post-stamp">July 6, 2020<span class="taglist"> &middot; <a href="../tag/ai/index.html">ai</a> <a href="../tag/math/index.html">math</a> <a href="../tag/logic/index.html">logic</a></span></div>
 	<h1 class="post-title">AI Advantage</h1>
 	<p>If we take any game (chess for example) with a deterministic steps and all opponent data that is known to a computer at the time a game is played, then it simple to determine the AI's advantage. It could be written as the differential equations based on the optimization of the current state of the game, in any given step (\( t_x \)). Given data terms \( D_1 \) and \(D_2 \) and where \(O() \) and \(h() \) are the optimization and heuritic functions respectively. In the case of computer vs. player playing chess, there is not much of a strategy so the heuristic strategy function can be ignored there. \(C_H\) is also the computer-human handicap factor, when the data of the game is not fully know. In the case of chess, all data to make decisions at a given step \( t_x \) is on the board at any given time so a computer-human handicap is not a factor.</p><p>AI (CA=Computer Advantage) Eq1: \[ O(D_1) + h(t_x) = CA \]</p><p>Player (HA=Human Advantage) Eq2: \[ O(D_2 \times C_H) + h(t_x) = HA \]</p><p>For any given step \( t_x \), in a deterministic game like chess, the relative game theory win conditions are simple:</p><p>\(  if  CA &gt; HA  then  C  wins  \)</p><p>\(  if  HA &gt; CA  then  H  wins  \) </p><p>In non-deterministic games, where we have randomness and unknown data in any given step of time, it is possible to introduce an error rate into CA: \( O(D_1 \times E_t) \)</p><p>Proposition: If the human player is able to introduce an error rate into optimization function of CA by introducing random noise into \( D_1 \) then the human player is able to increase the effectiveness of his heuristic strategy in the term \( h(t_x) \) in any give step. The interesting thing is that if \( h() \) term is able to create the error term introduced then human-player handicap can disappear in many non-deterministic random games.</p><p>Our equations become:</p><p>AI (CA=Computer Advantage) Eq1: \[ O(D_1 \times E_t) + h(t_x) = CA \]</p><p>Player (HA=Human Advantage) Eq2: \[ O(D_2 \times C_H) + h(t_x) = HA \]</p><p>Error Heuristic Eq3: \[ E_t = h_e(t_x) \]</p><p>The proposition is based on an assumption that CA optimization \( O(D_1 \times E_t) \) is not able to change from step to step fast enough to optimize for correction due to the introduction of the human-created error noise. </p><p>The opposite is also true, if CA can introduce its own noise into the HA optimization function, then the human-player handicap becomes even larger.</p><p>The question now is, when does the game become unplayable because of too much noise and fake data introduced into the game by the two players (the human and the computer). But even if the optimizations \(O()\) of CA and HA become unreliable and useless, we are back to who has the best heuritic functions \(h(t_x) \). Even if the rules remain the same for the non-deterministic game, are we still playing the same game then or has the game changed too? :)</p><p>The next step is to decompose \( O() \) and \( h() \) into their respective partial differential differential equations with learning rates. Maybe in the end, only the most efficient strategies and simple efficient optimization functions win.</p><p>Next proposition:</p><p>The learning rate as time reaches infinity of computers and humans is inherently known to be different. Our brains are biological systems. Biological systems are trained through millions of years allowing us to make very optimized decisions even with very limited data in any given step. </p><p>In a world where all non-deterministic games have so much random noise that they are virtually unplayable, which player will be able to adapt quicker?</p>
-	<section class="post-share" aria-label="Share this post" data-post-share data-title="AI Advantage" data-url="https://cryptophobia.github.io/ai-advantage/">
+	<section class="post-share" aria-labelledby="share-label" data-post-share data-title="AI Advantage" data-url="https://cryptophobia.github.io/ai-advantage/">
     <div class="post-share-row">
-        <h2 class="post-share-label">Share this post</h2>
+        <h2 id="share-label" class="post-share-label">Share this post</h2>
         <div class="post-share-actions">
             <button type="button" class="post-share-control" data-copy-link hidden>Copy link</button>
             <details class="post-share-destinations">
                 <summary class="post-share-control post-share-primary">Share</summary>
                 <nav aria-label="Share destinations">
                     <a href="https://x.com/intent/tweet?text=AI%20Advantage&amp;url=https%3A%2F%2Fcryptophobia.github.io%2Fai-advantage%2F" target="_blank" rel="noopener noreferrer">X</a>
-                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://cryptophobia.github.io/ai-advantage/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://www.reddit.com/submit?url=https://cryptophobia.github.io/ai-advantage/" target="_blank" rel="noopener noreferrer">Reddit</a>
-                    <a href="mailto:?subject=AI%20Advantage&amp;body=https://cryptophobia.github.io/ai-advantage/">Email</a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcryptophobia.github.io%2Fai-advantage%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fcryptophobia.github.io%2Fai-advantage%2F" target="_blank" rel="noopener noreferrer">Reddit</a>
+                    <button type="button" data-copy-platform="Slack" hidden>Slack</button>
+                    <button type="button" data-copy-platform="Discord" hidden>Discord</button>
+                    <a href="https://bsky.app/intent/compose?text=AI%20Advantage%0Ahttps%3A%2F%2Fcryptophobia.github.io%2Fai-advantage%2F" target="_blank" rel="noopener noreferrer">Bluesky</a>
+                    <a href="mailto:?subject=AI%20Advantage&amp;body=https%3A%2F%2Fcryptophobia.github.io%2Fai-advantage%2F">Email</a>
                     <button type="button" data-device-share hidden>Share via device…</button>
                     <p class="post-share-device-status" role="status"></p>
                 </nav>
@@ -155,7 +158,7 @@
         <input type="url" value="https://cryptophobia.github.io/ai-advantage/" readonly>
     </label>
 </section>
-<script src="../assets/js/post-share.js?v=a65256c6c9" defer></script>
+<script src="../assets/js/post-share.js?v=5e2a7d7a42" defer></script>
   <!-- <div id="comments">
 	<div id="disqus_thread"></div>
 	<script>
