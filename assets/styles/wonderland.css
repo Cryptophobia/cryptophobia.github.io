@@ -210,7 +210,7 @@ footer, footer a, .post-stamp { color: var(--muted-ink); }
 
 @media (max-width: 800px) {
     #header {
-        background-size: 6rem auto;
-        background-position: right bottom;
+        /* Ghost sets the cover image inline on the header. */
+        background-image: none !important;
     }
 }
